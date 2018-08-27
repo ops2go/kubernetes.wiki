@@ -2,8 +2,8 @@
 ## Prepare local environment
 We're ready to start creating our first cluster! Let's first set up a few environment variables to make this process easier.
 ```
-export NAME=myfirstcluster.example.com
-export KOPS_STATE_STORE=s3://prefix-example-com-state-store
+export NAME=kops.gotask.com
+export KOPS_STATE_STORE=s3://kops-gotask-io-state-store
 ```
 For a gossip-based cluster, make sure the name ends with k8s.local. For example:
 ```
@@ -14,12 +14,13 @@ Note: You don’t have to use environmental variables here. You can always defin
 
 ## Create cluster configuration
 We will need to note which availability zones are available to us. In this example we will be deploying our cluster to the us-west-2 region.
-
-aws ec2 describe-availability-zones --region us-west-2
+```
+aws ec2 describe-availability-zones --region us-east-1
+```
 Below is a create cluster command. We'll use the most basic example possible, with more verbose examples in high availability. The below command will generate a cluster configuration, but not start building it. Make sure that you have generated SSH key pair before creating the cluster.
 ```
 kops create cluster \
-    --zones us-west-2a \
+    --zones us-east-1a \
     ${NAME}
 ```
 All instances created by kops will be built within ASG (Auto Scaling Groups), which means each instance will be automatically monitored and rebuilt by AWS if it suffers any failure.
