@@ -4,14 +4,14 @@ In order to store the state of your cluster, and the representation of your clus
 We recommend keeping the creation of this bucket confined to us-east-1, otherwise more work will be required.
 ```
 aws s3api create-bucket \
-    --bucket prefix-example-com-state-store \
+    --bucket kops-gotask-io-state-store \
     --region us-east-1
 ```
 Note: S3 requires --create-bucket-configuration LocationConstraint=<region> for regions other than us-east-1.
 
 Note: We STRONGLY recommend versioning your S3 bucket in case you ever need to revert or recover a previous state store.
 ```
-aws s3api put-bucket-versioning --bucket prefix-example-com-state-store  --versioning-configuration Status=Enabled
+aws s3api put-bucket-versioning --bucket kops-gotask-io-state-store  --versioning-configuration Status=Enabled
 ```
 Information regarding cluster state store location must be set when using kops cli see state store for further information.
 
@@ -20,7 +20,7 @@ kops supports default bucket encryption to encrypt the kops state in an S3 bucke
 
 If your S3 bucket has a default encryption set up, kops will use it. If the default encryption is not set or it cannot be checked, kops will resort to using client side AES256 encryption.
 
-Sharing an S3 bucket across multiple accounts
+## Sharing an S3 bucket across multiple accounts
 It is possible to use a single S3 bucket for storing kops state for clusters located in different accounts, by using cross-account bucket policies.
 
 Kops will be able to use buckets configured with cross-account policies by default.
